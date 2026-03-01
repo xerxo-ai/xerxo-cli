@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xerxo"
+version = "1.0.2"
+description = "Xerxo OS CLI - Your AI-powered business operations assistant. Chat with agents, run workflows, manage tasks, and automate your business from the terminal."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "Xerxo Team", email = "team@xerxo.ai"}
+]
+maintainers = [
+    {name = "Xerxo Team", email = "team@xerxo.ai"}
+]
+keywords = [
+    "ai", "agent", "cli", "automation", "business", "operations",
+    "workflow", "task", "chatbot", "llm", "gpt", "openai", "anthropic",
+    "terminal", "tui", "productivity", "assistant", "bot"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X", 
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Office/Business",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Shells",
+    "Topic :: Terminals",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "textual>=0.50.0",
+    "httpx>=0.27.0",
+    "websockets>=12.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0.0",
+    "keyring>=25.0.0",
+    "platformdirs>=4.0.0",
+    "watchfiles>=0.21.0",
+    "uvicorn>=0.27.0",
+    "fastapi>=0.109.0",
+    "aiofiles>=23.0.0",
+]
+
+[project.optional-dependencies]
+browser = [
+    "playwright>=1.41.0",
+]
+docker = [
+    "docker>=7.0.0",
+]
+all = [
+    "playwright>=1.41.0",
+    "docker>=7.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.0.0",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+    "build>=1.0.0",
+    "twine>=5.0.0",
+]
+
+[project.scripts]
+xerxo = "xerxo.cli:main"
+
+[project.urls]
+Homepage = "https://xerxo.ai"
+Documentation = "https://docs.xerxo.ai/cli"
+Repository = "https://github.com/xerxo/xerxo-cli"
+Issues = "https://github.com/xerxo/xerxo-cli/issues"
+Changelog = "https://github.com/xerxo/xerxo-cli/blob/main/CHANGELOG.md"
+Discord = "https://discord.gg/xerxo"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xerxo*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+xerxo = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
